@@ -1,0 +1,1 @@
+android/app/build/outputs/apk/release/app-release.apk filter=lfs diff=lfs merge=lfs -text

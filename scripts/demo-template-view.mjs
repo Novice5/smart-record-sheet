@@ -1,0 +1,26 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
+import {decryptDirectConfig} from './lib/direct-config.mjs';
+import {FeishuClient,fieldText} from '../server/sync/feishu.mjs';
+import {feishuRecordFields} from '../src/feishu-record.js';
+const base='C:/Users/ovv26/Desktop/direct-emulator-test-1792741038777';
+const c=decryptDirectConfig(JSON.parse(await readFile(base+'.feishu-sync.json','utf8')),(await readFile(base+'.password.txt','utf8')).trim());
+const client=new FeishuClient(c),root=client.tablePath().replace(/\/records$/,'');
+const name='演示-设备巡检1029',key='demo-template-device-20261029';
+const before=(await client.call(root+'/views?page_size=100')).data.items;
+const old=await client.find(key);
+const fields=[{key:'device',label:'设备编号',type:'voice',text:'演示设备 A-001',photos:[]},{key:'result',label:'检查结果',type:'option',text:'需要维护（演示）',photos:[]},{key:'advice',label:'处理建议',type:'voice',text:'【演示数据，非业务记录】\n检查连接部位并安排保养。',photos:[]}];
+const record={id:'process:'+key,version:Number(old?.fields['同步版本']||0)+1,status:'active',createdAt:Date.now(),templateName:name,templateSnapshot:{name,fields:fields.map(f=>({...f,enabled:true}))},fields};
+const row=feishuRecordFields(record).fields;
+Object.assign(row,{'同步编号':key,'提交人':'演示用户（模拟）','用户编号':'demo-user','同步时间':Date.now()});
+const expanded=JSON.parse(execFileSync('C:/Program Files/Android/Android Studio/jbr/bin/java.exe',['-cp','C:/temp/feishu-layout-tests;C:/temp/feishu-layout-tests/json.jar','com.local.voicephoto.LayoutLiveCheck'],{input:JSON.stringify({token:await client.token(),root:'https://open.feishu.cn/open-apis'+root,fields:row})+'\n',encoding:'utf8',windowsHide:true,timeout:180000}));
+await client.upsert(old,expanded,randomUUID());
+const after=(await client.call(root+'/views?page_size=100')).data.items;
+let target;
+for(const v of after){const d=(await client.call(root+'/views/'+v.view_id)).data.view;if(d.property?.filter_info?.conditions?.some(x=>x.value===JSON.stringify([name])))target=v;}
+if(!target)throw Error('演示视图未找到');
+const saved=await client.find(key);
+for(const f of fields)if(fieldText(saved.fields['内容｜'+f.label])!==f.text)throw Error('回读不一致');
+const report={template:name,beforeViews:before.length,afterViews:after.length,view:target.view_name,viewId:target.view_id,recordId:saved.record_id,url:`https://xcnabbtshy49.feishu.cn/base/${c.appToken}?table=${c.tableId}&view=${target.view_id}`};
+await writeFile('output/template-auto-view-demo.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));

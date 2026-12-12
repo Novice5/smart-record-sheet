@@ -1,0 +1,61 @@
+# 大型二进制文件
+*.apk
+*.zip
+*.7z
+*.tar.bz2
+*.aar
+*.jks
+
+# Android SDK & JDK
+.android-sdk/
+.jdk/
+.tmp/
+
+# Node
+node_modules/
+
+# Vite 构建输出
+dist/
+
+# 本地预览、调试与交付临时文件
+*.log
+.preview-server.mjs
+.tmp-bundle-check.js
+.tmp.driveupload/
+tmp/
+output/
+.playwright-cli/
+
+# Android 构建输出
+android/build/
+android/app/build/
+android/app/libs/
+android/app/src/main/assets/models/
+model-packages/
+model-releases/
+android/.gradle/
+android/local.properties
+android/keystore.properties
+android/stats-secrets.properties
+.sync-private/
+.env
+.env.*
+!.env.example
+android/capacitor-cordova-android-plugins/build/
+
+# Creo 插件（与 App 无关）
+CreoPmiMigratorOtk_Portable*/
+CreoPmiMigratorOtk_Portable*.zip
+creo_pmi_migrator/
+creo_pmi_migrator_otkcpp/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

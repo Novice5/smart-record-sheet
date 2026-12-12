@@ -1,0 +1,34 @@
+{
+  "name": "voice-photo-local-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "desktop": "node scripts/desktop-server.mjs",
+    "sync": "npm run build && npx cap sync android",
+    "android": "npx cap open android",
+    "test:sync": "node --test tests/team-sync.test.mjs tests/feishu-direct.test.mjs tests/native-crypto.test.mjs",
+    "feishu:prepare": "node scripts/prepare-feishu-direct.mjs init",
+    "sync:prepare": "node scripts/prepare-team-sync.mjs init",
+    "sync:package": "powershell -ExecutionPolicy Bypass -File scripts/package-team-sync.ps1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.1",
+    "@capacitor/camera": "^8.2.0",
+    "@capacitor/cli": "^8.3.1",
+    "@capacitor/core": "^8.3.1",
+    "@capacitor/filesystem": "^8.1.2",
+    "@capacitor/share": "^8.0.1",
+    "exceljs": "^4.4.0",
+    "file-saver": "^2.0.5",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "zxing-wasm": "3.1.8"
+  },
+  "devDependencies": {
+    "vite": "^7.1.10"
+  }
+}

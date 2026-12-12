@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#15324d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="本地记录表" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <title>语音记录表</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <main id="trial-exchange" class="container app-page" aria-label="试模参数回传">
+      <div class="trial-content">
+        <section class="trial-import" aria-label="导入工艺参数">
+          <h1>导入工艺参数</h1>
+          <p>对准工作台上的工艺参数二维码，读取零件、材料和参数表。</p>
+          <div class="trial-scan-actions">
+            <button id="trial-live-start" type="button" class="tc-primary">扫描工作台二维码</button>
+            <label class="tc-text-button trial-camera">从相册选图<input id="trial-gallery" type="file" accept="image/*" aria-label="从相册选图" /></label>
+          </div>
+          <div id="trial-live" hidden>
+            <div class="trial-viewfinder"><video id="trial-video" muted playsinline aria-label="二维码取景"></video><span aria-hidden="true"></span></div>
+            <button id="trial-live-stop" type="button" class="tc-secondary">退出取景</button>
+          </div>
+        </section>
+        <details class="trial-paste"><summary>粘贴扫码内容</summary>
+          <textarea id="trial-text" rows="3" aria-label="扫码内容"></textarea>
+          <button type="button" id="trial-load">读取参数</button>
+        </details>
+        <p id="trial-status" role="status" aria-live="polite"></p>
+        <section id="trial-form" hidden>
+          <section class="trial-part-card"><h2>零件与配方</h2><p id="trial-part"></p><dl id="trial-details"></dl></section>
+          <details id="trial-conditions" class="trial-part-card" hidden><summary id="trial-conditions-title">生成输入参数</summary><dl id="trial-condition-values"></dl></details>
+          <section class="trial-parameters" aria-labelledby="trial-parameters-title">
+            <header class="trial-section-header">
+              <h2 id="trial-parameters-title">工艺参数</h2>
+              <span id="trial-completeness" class="trial-count"></span>
+            </header>
+            <p id="trial-missing-help" hidden>「未提供」的项目可补填试模值，留空则不回传。</p>
+            <div id="trial-rows"></div>
+          </section>
+          <div class="trial-outcome-card">
+          <label>试模结论<select id="trial-outcome">
+            <option value="">请选择</option><option>合格</option><option>待复试</option><option>不合格</option>
+          </select></label>
+          <button type="button" id="trial-generate" class="tc-primary">生成回传二维码</button>
+          </div>
+        </section>
+        <section id="trial-output" class="trial-outcome-card" hidden>
+          <h2>回传工作台</h2>
+          <canvas id="trial-qr" aria-label="试模回传二维码"></canvas>
+          <button type="button" id="trial-share">分享回传内容</button>
+          <button type="button" id="trial-download">下载回传文件</button>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/trial-exchange.js"></script>
+    <script type="module" src="/src/main.js"></script>
+    <link rel="stylesheet" href="/src/template-center.css" />
+    <script type="module" src="/src/template-center.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "url": "https://example.com/form",
+  "channel": "chrome",
+  "loginWait": true,
+  "submit": false,
+  "submitSelector": "button[type='submit']",
+  "profileDir": ".tmp/playwright-profile",
+  "autoFields": {
+    "enabled": true,
+    "includePatterns": ["^E\\d+$", "^M\\d+$"],
+    "excludeKeys": []
+  },
+  "fields": [
+    {
+      "source": "工装编号",
+      "target": {
+        "strategy": "label",
+        "label": "工装编号"
+      }
+    },
+    {
+      "source": "零件名称",
+      "target": {
+        "strategy": "label",
+        "label": "零件名称"
+      }
+    },
+    {
+      "source": "材料编码",
+      "target": {
+        "strategy": "label",
+        "label": "材料编码"
+      }
+    },
+    {
+      "source": "材料名称",
+      "target": {
+        "strategy": "label",
+        "label": "材料名称"
+      }
+    },
+    {
+      "source": "原始图号",
+      "target": {
+        "strategy": "label",
+        "label": "原始图号"
+      }
+    },
+    {
+      "source": "色母编码",
+      "target": {
+        "strategy": "label",
+        "label": "色母编码"
+      }
+    },
+    {
+      "source": "产品其他说明",
+      "target": {
+        "strategy": "label",
+        "label": "产品其他说明"
+      }
+    },
+    {
+      "source": {
+        "type": "cell",
+        "ref": "B2"
+      },
+      "target": {
+        "strategy": "selector",
+        "selector": "input[name='partNumber']",
+        "label": "零件编号"
+      }
+    }
+  ]
+}

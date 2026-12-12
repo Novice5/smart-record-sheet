@@ -1,0 +1,8 @@
+gradle.beforeProject { project ->
+    project.plugins.withId('com.android.application') {
+        project.androidComponents.finalizeDsl { android ->
+            android.testBuildType = 'release'
+            android.sourceSets.getByName('androidTest').java.setSrcDirs([System.getenv('FEISHU_SMOKE_SOURCE')])
+        }
+    }
+}
